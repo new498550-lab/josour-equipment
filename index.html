@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معدات المنشطين | نادي جسور</title>
+    
+    <!-- Google Fonts for Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- html2canvas for High Resolution PNG Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #07172e;
+            --bg-card: rgba(14, 42, 77, 0.75);
+            --bg-card-hover: rgba(22, 64, 110, 0.85);
+            --navy-deep: #051020;
+            --navy-header: #0a2240;
+            --gold-primary: #c9a227;
+            --gold-light: #e6c875;
+            --gold-dark: #997819;
+            --gold-glow: rgba(201, 162, 39, 0.3);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-gold: rgba(201, 162, 39, 0.35);
+            --border-soft: rgba(255, 255, 255, 0.1);
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success: #10b981;
+            --success-hover: #059669;
+            --font-main: 'Tajawal', 'Cairo', sans-serif;
+            --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            --radius-main: 16px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(14, 42, 77, 0.8) 0%, transparent 50%);
+            min-height: 100vh;
+            font-family: var(--font-main);
+            color: var(--text-light);
+            padding: 24px 16px 60px 16px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Top Header */
+        header.app-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .club-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .club-logo:hover {
+            transform: scale(1.03);
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .sub-title {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Controls Section */
+        .controls-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-main);
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 300px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 46px 12px 16px;
+            background: rgba(5, 16, 32, 0.6);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+            color: var(--navy-deep);
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            border: 1px solid var(--border-soft);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--border-gold);
+            transform: translateY(-2px);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-soft);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .status-dot.connected {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .status-dot.disconnected {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+        }
+
+        /* Export Container & Table Section */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-main);
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        #exportContainer {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .export-header {
+            display: none; /* Only visible in PNG output */
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 2px dashed var(--border-gold);
+            margin-bottom: 24px;
+        }
+
+        .export-header img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .export-header h2 {
+            font-size: 2.2rem;
+            color: var(--gold-light);
+            margin-bottom: 4px;
+            font-weight: 800;
+        }
+
+        .export-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+        }
+
+        table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.95rem;
+            background: rgba(5, 16, 32, 0.8);
+        }
+
+        table.custom-table th {
+            background: var(--navy-header);
+            color: var(--gold-light);
+            padding: 16px 20px;
+            font-weight: 800;
+            font-size: 1rem;
+            border-bottom: 2px solid var(--gold-primary);
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        table.custom-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-soft);
+            color: var(--text-light);
+            vertical-align: middle;
+        }
+
+        table.custom-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        table.custom-table tbody tr:hover {
+            background: rgba(201, 162, 39, 0.08);
+        }
+
+        table.custom-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-council {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(201, 162, 39, 0.15);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .badge-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .equipment-list {
+            line-height: 1.6;
+            white-space: pre-line;
+            color: #e2e8f0;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-icon-edit {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-icon-edit:hover {
+            background: #38bdf8;
+            color: var(--navy-deep);
+            transform: scale(1.08);
+        }
+
+        .btn-icon-delete {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-icon-delete:hover {
+            background: #ef4444;
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .empty-state {
+            padding: 48px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Modal Dialogs */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 16, 32, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: #0d2442;
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 540px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            background: var(--navy-header);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(5, 16, 32, 0.8);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px 24px 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #0f2942;
+            border: 1px solid var(--gold-primary);
+            color: var(--text-light);
+            padding: 14px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 1.9rem;
+            }
+            .controls-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-buttons {
+                justify-content: stretch;
+            }
+            .action-buttons .btn {
+                flex: 1 1 auto;
+            }
+            .club-logo {
+                width: 110px;
+                height: 110px;
+            }
+            table.custom-table th, table.custom-table td {
+                padding: 12px 14px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Header with Official Club Logo -->
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="logo.png" alt="شعار نادي جسور" class="club-logo" id="mainClubLogo">
+            </div>
+            <h1 class="main-title">معدات المنشطين</h1>
+            <p class="sub-title">نادي جسور — لوحة متابعة وتجهيز معدات المنشطين للمجالس</p>
+        </header>
+
+        <!-- Controls Toolbar -->
+        <div class="controls-card">
+            <!-- Search Box -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم المجلس..." oninput="handleSearch()">
+            </div>
+
+            <!-- Action Buttons & Status -->
+            <div class="action-buttons">
+                <div class="status-badge" id="dbStatusBadge" title="حالة الاتصال بقاعدة البيانات">
+                    <span class="status-dot" id="dbStatusDot"></span>
+                    <span id="dbStatusText">تخزين محلي</span>
+                </div>
+
+                <button class="btn btn-secondary" onclick="openSupabaseModal()">
+                    <i class="fa-solid fa-database"></i> إعدادات Supabase
+                </button>
+
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus"></i> إضافة مجلس
+                </button>
+
+                <button class="btn btn-success" onclick="exportTablePNG()">
+                    <i class="fa-solid fa-file-image"></i> تحميل الجدول (PNG)
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Table Container -->
+        <div class="table-card">
+            <div id="exportContainer">
+                <!-- PNG Export Header (Visible only in PNG export) -->
+                <div class="export-header" id="exportHeader">
+                    <img src="logo.png" alt="شعار نادي جسور">
+                    <h2>معدات المنشطين</h2>
+                    <p>جدول التجهيزات والمعدات المستعملة بالمجالس — نادي جسور</p>
+                </div>
+
+                <!-- Editable Data Table -->
+                <div class="table-responsive">
+                    <table class="custom-table" id="equipmentTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">#</th>
+                                <th>اسم المجلس</th>
+                                <th>المنشط الرئيسي</th>
+                                <th>المعدات المستعملة</th>
+                                <th>المكان</th>
+                                <th class="no-export" style="width: 110px;">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            جميع الحقوق محفوظة © نادي جسور — نحو أفق الفكر والمعرفة
+        </footer>
+    </div>
+
+    <!-- Add/Edit Council Modal -->
+    <div class="modal-overlay" id="councilModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">
+                    <i class="fa-solid fa-pen-to-square"></i> <span>إضافة مجلس جديد</span>
+                </h3>
+                <button class="close-modal" onclick="closeCouncilModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="councilForm" onsubmit="handleFormSubmit(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="councilId">
+
+                    <div class="form-group">
+                        <label for="councilName"><i class="fa-solid fa-users-line"></i> اسم المجلس</label>
+                        <input type="text" id="councilName" class="form-control" placeholder="أدخل اسم المجلس..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mainFacilitator"><i class="fa-solid fa-user-tie"></i> المنشط الرئيسي</label>
+                        <input type="text" id="mainFacilitator" class="form-control" placeholder="أدخل اسم المنشط الرئيسي..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentUsed"><i class="fa-solid fa-boxes-stacked"></i> المعدات المستعملة</label>
+                        <textarea id="equipmentUsed" class="form-control" placeholder="اكتب قائمة المعدات والأجهزة..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location"><i class="fa-solid fa-location-dot"></i> المكان</label>
+                        <input type="text" id="location" class="form-control" placeholder="أدخل مكان الانعقاد أو اسم القاعة..." required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeCouncilModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        <i class="fa-solid fa-floppy-disk"></i> حفظ البيانات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-card" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 class="modal-title" style="color: #ef4444;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> تأكيد الحذف
+                </h3>
+                <button class="close-modal" onclick="closeDeleteModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 1rem; color: #e2e8f0; line-height: 1.6;">
+                    هل أنت متأكد من رغبتك في حذف بيانات هذا المجلس؟ لا يمكن التراجع عن هذا الإجراء.
+                </p>
+                <input type="hidden" id="deleteTargetId">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
+                <button class="btn" style="background: #ef4444; color: #fff;" onclick="confirmDelete()">
+                    <i class="fa-solid fa-trash"></i> تأكيد الحذف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase Configuration Modal -->
+    <div class="modal-overlay" id="supabaseModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fa-solid fa-database"></i> إعدادات الربط بـ Supabase
+                </h3>
+                <button class="close-modal" onclick="closeSupabaseModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    لتخزين البيانات بشكل دائم في قاعدة البيانات، أدخل رابط المشروع ومفتاح API العمومي (Anon Key) الخاص بـ Supabase.
+                </p>
+
+                <div class="form-group">
+                    <label for="sbUrl"><i class="fa-solid fa-link"></i> Supabase URL</label>
+                    <input type="text" id="sbUrl" class="form-control" placeholder="https://xyzcompany.supabase.co">
+                </div>
+
+                <div class="form-group">
+                    <label for="sbKey"><i class="fa-solid fa-key"></i> Supabase Anon Key</label>
+                    <input type="password" id="sbKey" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6...">
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <label><i class="fa-solid fa-code"></i> استعلام SQL لإنشاء الجدول تلقائياً في Supabase:</label>
+                        <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="copySqlCode()">
+                            <i class="fa-regular fa-copy"></i> نسخ كود SQL
+                        </button>
+                    </div>
+                    <textarea id="sqlQueryCode" class="form-control" style="font-family: monospace; font-size: 0.8rem; margin-top: 6px;" readonly>CREATE TABLE IF NOT EXISTS councils_equipment (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  council_name TEXT NOT NULL,
+  main_facilitator TEXT NOT NULL,
+  equipment_used TEXT NOT NULL,
+  location TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- السماح بالوصول الكامل لقراءة وكتابة البيانات
+ALTER TABLE councils_equipment ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Full Access" ON councils_equipment FOR ALL USING (true);</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="disconnectSupabase()">قطع الاتصال (استخدام التخزين المحلي)</button>
+                <button class="btn btn-primary" onclick="saveSupabaseConfig()">
+                    <i class="fa-solid fa-plug"></i> حفظ واختبار الاتصال
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Application Script -->
+    <script>
+        // Application State
+        let councilsData = [];
+        let supabaseClient = null;
+        let isSupabaseActive = false;
+
+        // Default Initial Sample Data
+        const initialSampleData = [
+            {
+                id: 'sample-1',
+                council_name: 'مجلس الابتكار والتقنية',
+                main_facilitator: 'أحمد المنصور',
+                equipment_used: 'جهاز عرض HD، مكبر صوت لاسلكي، 20 لوحة تفاعلية',
+                location: 'قاعة العلامة بن باديس'
+            },
+            {
+                id: 'sample-2',
+                council_name: 'مجلس الريادة والقيادة',
+                main_facilitator: 'سارة الإبراهيمي',
+                equipment_used: 'حاسوب محمول، شاشة ذكية، 2 ميكروفون يدوي',
+                location: 'قاعة الاجتماعات الكبرى'
+            },
+            {
+                id: 'sample-3',
+                council_name: 'مجلس الفكر والمعرفة',
+                main_facilitator: 'ياسين القاسمي',
+                equipment_used: 'حقيبة الورشات، منصة إلقاء، كشافات إضاءة',
+                location: 'المكتبة المركزية'
+            }
+        ];
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', async () => {
+            initSupabaseClient();
+            await loadCouncilsData();
+        });
+
+        // Initialize Supabase Client if credentials exist
+        function initSupabaseClient() {
+            const savedUrl = localStorage.getItem('supabase_url');
+            const savedKey = localStorage.getItem('supabase_key');
+
+            if (savedUrl && savedKey && window.supabase) {
+                try {
+                    supabaseClient = window.supabase.createClient(savedUrl, savedKey);
+                    isSupabaseActive = true;
+                    updateDbStatusUI(true, 'Supabase متصل');
+                    document.getElementById('sbUrl').value = savedUrl;
+                    document.getElementById('sbKey').value = savedKey;
+                } catch (e) {
+                    console.error('Supabase init error:', e);
+                    isSupabaseActive = false;
+                    updateDbStatusUI(false, 'فشل اتصال Supabase');
+                }
+            } else {
+                isSupabaseActive = false;
+                updateDbStatusUI(false, 'تخزين محلي');
+            }
+        }
+
+        // Update DB Status Indicator in UI
+        function updateDbStatusUI(isConnected, text) {
+            const dot = document.getElementById('dbStatusDot');
+            const statusText = document.getElementById('dbStatusText');
+            if (dot) {
+                dot.className = 'status-dot ' + (isConnected ? 'connected' : 'disconnected');
+            }
+            if (statusText) {
+                statusText.textContent = text;
+            }
+        }
+
+        // Load Data from Supabase or LocalStorage
+        async function loadCouncilsData() {
+            if (isSupabaseActive && supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('councils_equipment')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+
+                    if (error) {
+                        console.warn('Supabase fetch error:', error.message);
+                        showToast('ملاحظة: تعذر الجلب من Supabase (تأكد من إنشاء الجدول). جارٍ تحميل التخزين المحلي.', 'warning');
+                        loadFromLocalStorage();
+                    } else if (data) {
+                        councilsData = data;
+                        renderTable(councilsData);
+                        return;
+                    }
+                } catch (e) {
+                    console.error(e);
+                    loadFromLocalStorage();
+                }
+            } else {
+                loadFromLocalStorage();
+            }
+        }
+
+        function loadFromLocalStorage() {
+            const stored = localStorage.getItem('councils_equipment_data');
+            if (stored) {
+                try {
+                    councilsData = JSON.parse(stored);
+                } catch (e) {
+                    councilsData = [...initialSampleData];
+                }
+            } else {
+                councilsData = [...initialSampleData];
+                saveToLocalStorage();
+            }
+            renderTable(councilsData);
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('councils_equipment_data', JSON.stringify(councilsData));
+        }
+
+        // Render Table Rows
+        function renderTable(dataToRender) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            if (!dataToRender || dataToRender.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>لا توجد بيانات مجالس متاحة حالياً</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            dataToRender.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 700; color: var(--gold-light);">${index + 1}</td>
+                    <td><span class="badge-council">${escapeHtml(item.council_name)}</span></td>
+                    <td style="font-weight: 600;">${escapeHtml(item.main_facilitator)}</td>
+                    <td class="equipment-list">${escapeHtml(item.equipment_used)}</td>
+                    <td><span class="badge-location"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.location)}</span></td>
+                    <td class="no-export">
+                        <div class="row-actions">
+                            <button class="btn-icon btn-icon-edit" onclick="openEditModal('${item.id}')" title="تعديل">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button class="btn-icon btn-icon-delete" onclick="openDeleteModal('${item.id}')" title="حذف">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Real-time Search by Council Name
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) {
+                renderTable(councilsData);
+                return;
+            }
+            const filtered = councilsData.filter(item => 
+                item.council_name && item.council_name.toLowerCase().includes(query)
+            );
+            renderTable(filtered);
+        }
+
+        // Modal Handlers
+        function openAddModal() {
+            document.getElementById('councilForm').reset();
+            document.getElementById('councilId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-plus"></i> <span>إضافة مجلس جديد</span>';
+            document.getElementById('councilModal').classList.add('active');
+        }
+
+        function openEditModal(id) {
+            const item = councilsData.find(c => c.id == id);
+            if (!item) return;
+
+            document.getElementById('councilId').value = item.id;
+            document.getElementById('councilName').value = item.council_name;
+            document.getElementById('mainFacilitator').value = item.main_facilitator;
+            document.getElementById('equipmentUsed').value = item.equipment_used;
+            document.getElementById('location').value = item.location;
+
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> <span>تعديل بيانات المجلس</span>';
+            document.getElementById('councilModal').classList.add('active');
+        }
+
+        function closeCouncilModal() {
+            document.getElementById('councilModal').classList.remove('active');
+        }
+
+        // Handle Add / Edit Form Submit
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('councilId').value;
+            const council_name = document.getElementById('councilName').value.trim();
+            const main_facilitator = document.getElementById('mainFacilitator').value.trim();
+            const equipment_used = document.getElementById('equipmentUsed').value.trim();
+            const location = document.getElementById('location').value.trim();
+
+            if (!council_name || !main_facilitator || !equipment_used || !location) {
+                showToast('يرجى ملء جميع الحقول المطلوبة', 'warning');
+                return;
+            }
+
+            const payload = { council_name, main_facilitator, equipment_used, location };
+
+            if (id) {
+                // UPDATE
+                if (isSupabaseActive && supabaseClient) {
+                    try {
+                        const { error } = await supabaseClient
+                            .from('councils_equipment')
+                            .update(payload)
+                            .eq('id', id);
+
+                        if (error) throw error;
+                        showToast('تم تعديل بيانات المجلس بنجاح في Supabase!');
+                    } catch (err) {
+                        console.error('Supabase update error:', err);
+                        showToast('تعذر التعديل في Supabase، تم الحفظ محلياً', 'warning');
+                    }
+                }
+
+                const index = councilsData.findIndex(c => c.id == id);
+                if (index !== -1) {
+                    councilsData[index] = { ...councilsData[index], ...payload };
+                }
+            } else {
+                // INSERT
+                const newId = isSupabaseActive ? undefined : 'local-' + Date.now();
+                if (isSupabaseActive && supabaseClient) {
+                    try {
+                        const { data, error } = await supabaseClient
+                            .from('councils_equipment')
+                            .insert([payload])
+                            .select();
+
+                        if (error) throw error;
+                        if (data && data.length > 0) {
+                            councilsData.unshift(data[0]);
+                        }
+                        showToast('تمت إضافة المجلس بنجاح في Supabase!');
+                    } catch (err) {
+                        console.error('Supabase insert error:', err);
+                        payload.id = 'local-' + Date.now();
+                        councilsData.unshift(payload);
+                        showToast('تعذر الإضافة في Supabase، تم الحفظ محلياً', 'warning');
+                    }
+                } else {
+                    payload.id = newId;
+                    councilsData.unshift(payload);
+                    showToast('تمت إضافة المجلس بنجاح!');
+                }
+            }
+
+            saveToLocalStorage();
+            renderTable(councilsData);
+            closeCouncilModal();
+        }
+
+        // Delete Modal Handlers
+        function openDeleteModal(id) {
+            document.getElementById('deleteTargetId').value = id;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+        }
+
+        async function confirmDelete() {
+            const id = document.getElementById('deleteTargetId').value;
+            if (!id) return;
+
+            if (isSupabaseActive && supabaseClient) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('councils_equipment')
+                        .delete()
+                        .eq('id', id);
+
+                    if (error) console.warn('Supabase delete error:', error);
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            councilsData = councilsData.filter(c => c.id != id);
+            saveToLocalStorage();
+            renderTable(councilsData);
+            closeDeleteModal();
+            showToast('تم حذف المجلس بنجاح');
+        }
+
+        // Supabase Settings Modal Handlers
+        function openSupabaseModal() {
+            document.getElementById('supabaseModal').classList.add('active');
+        }
+
+        function closeSupabaseModal() {
+            document.getElementById('supabaseModal').classList.remove('active');
+        }
+
+        async function saveSupabaseConfig() {
+            const url = document.getElementById('sbUrl').value.trim();
+            const key = document.getElementById('sbKey').value.trim();
+
+            if (!url || !key) {
+                showToast('يرجى إدخال رابط مشروع Supabase والمفتاح', 'warning');
+                return;
+            }
+
+            localStorage.setItem('supabase_url', url);
+            localStorage.setItem('supabase_key', key);
+
+            initSupabaseClient();
+            await loadCouncilsData();
+            closeSupabaseModal();
+            showToast('تم حفظ إعدادات Supabase والاتصال بنجاح!');
+        }
+
+        function disconnectSupabase() {
+            localStorage.removeItem('supabase_url');
+            localStorage.removeItem('supabase_key');
+            supabaseClient = null;
+            isSupabaseActive = false;
+            updateDbStatusUI(false, 'تخزين محلي');
+            loadFromLocalStorage();
+            closeSupabaseModal();
+            showToast('تم قطع الاتصال بـ Supabase والتحويل إلى التخزين المحلي');
+        }
+
+        function copySqlCode() {
+            const sqlText = document.getElementById('sqlQueryCode');
+            if (sqlText) {
+                sqlText.select();
+                navigator.clipboard.writeText(sqlText.value).then(() => {
+                    showToast('تم نسخ كود SQL بنجاح!');
+                }).catch(err => {
+                    showToast('تم تحديد كود SQL، اضغط Ctrl+C للنسخ', 'info');
+                });
+            }
+        }
+
+        // PNG Export Feature
+        async function exportTablePNG() {
+            showToast('جاري تجهيز صورة الجدول عالية الدقة...', 'info');
+
+            const exportContainer = document.getElementById('exportContainer');
+            const exportHeader = document.getElementById('exportHeader');
+            const noExportElements = document.querySelectorAll('.no-export');
+
+            // Temporarily show export header
+            exportHeader.style.display = 'block';
+
+            // Hide action column & control elements
+            noExportElements.forEach(el => el.style.display = 'none');
+
+            try {
+                const canvas = await html2canvas(exportContainer, {
+                    scale: 3, // High Resolution output
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#07172e',
+                    logging: false
+                });
+
+                const imageURI = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = `معدات_المنشطين_نادي_جسور_${new Date().toISOString().slice(0,10)}.png`;
+                link.href = imageURI;
+                link.click();
+
+                showToast('تم تحميل صورة الجدول بنجاح!', 'success');
+            } catch (err) {
+                console.error('PNG Export Error:', err);
+                showToast('حدث خطأ أثناء تصدير الصورة', 'warning');
+            } finally {
+                // Restore layout
+                exportHeader.style.display = 'none';
+                noExportElements.forEach(el => el.style.display = '');
+            }
+        }
+
+        // Toast Helpers
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+
+            let icon = 'fa-circle-check';
+            if (type === 'warning') icon = 'fa-triangle-exclamation';
+            if (type === 'info') icon = 'fa-circle-info';
+
+            toast.innerHTML = `<i class="fa-solid ${icon}" style="color: var(--gold-primary);"></i> <span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Helper: Escape HTML
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
